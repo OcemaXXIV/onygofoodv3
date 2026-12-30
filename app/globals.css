@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+/* « pc » : grand écran avec souris. Les téléphones et tablettes gardent la barre du bas. */
+@custom-variant pc (@media (min-width: 1024px) and (pointer: fine));
+
+body:has(> nav[data-site-nav]) { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+@media (min-width: 1024px) and (pointer: fine) {
+  body:has(> nav[data-site-nav]) { padding-bottom: 0; padding-left: 14rem; }
+}
+
+@media not all and (min-width: 1024px) and (pointer: fine) {
+  body:has(nav[data-admin-nav]) { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+}
+
+@theme {
+  --color-nuit: #192346;
+  --color-vert: #3bb08c;
+  --color-fond: #f5f7fa;
+  --font-titre: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-texte: "Sarabun", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-fond);
+  color: var(--color-nuit);
+  font-family: var(--font-texte);
+}
+
+h1, h2, h3 { font-family: var(--font-titre); }
+
+@utility label { display: block; margin-top: 0.75rem; font-size: 0.875rem; font-weight: 600; }
+@utility field {
+  display: block; width: 100%; min-width: 0; margin-top: 0.25rem; padding: 0.65rem 0.9rem;
+  border: 1px solid rgb(25 35 70 / 0.15); border-radius: 0.75rem; background: white; font-size: 1rem; font-weight: 400;
+}
+@utility btn {
+  display: inline-block; border-radius: 0.75rem; background: var(--color-vert); color: white;
+  padding: 0.65rem 1.1rem; font-family: var(--font-titre); font-weight: 600; text-align: center;
+  &:disabled { opacity: 0.5; }
+}
+@utility btn-light {
+  display: inline-block; border-radius: 0.6rem; border: 1px solid rgb(25 35 70 / 0.15); background: white;
+  padding: 0.35rem 0.7rem; font-size: 0.875rem; font-weight: 600;
+}
