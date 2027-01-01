@@ -24,7 +24,7 @@ export function RecipeSheet({ dish, servings = 1 }: { dish: RecipeData; servings
   const steps = [...dish.food_dish_steps].sort((a, b) => a.step_number - b.step_number);
   const ready = ingredients.filter((_, i) => done.includes(`i${i}`)).length;
   const progress = steps.length ? Math.round((steps.filter((s) => done.includes(`s${s.step_number}`)).length / steps.length) * 100) : 0;
-  const options = [...new Set([1, 2, 4, 10, servings])].sort((a, b) => a - b);
+  const options = Array.from({ length: Math.max(100, servings) }, (_, i) => i + 1);
 
   return (
     <div className="@container">
@@ -41,14 +41,11 @@ export function RecipeSheet({ dish, servings = 1 }: { dish: RecipeData; servings
             </div>
             <span className="rounded-lg bg-vert/15 px-2 py-1 text-sm font-bold">{factor} portion{factor > 1 ? "s" : ""}</span>
           </div>
-          <div role="group" aria-label="Portions" className="mt-3 flex gap-1 rounded-xl bg-fond p-1 print:hidden">
-            {options.map((n) => (
-              <button key={n} type="button" aria-pressed={factor === n} onClick={() => setPortions({ ...portions, [dish.id]: n })}
-                className={`flex-1 rounded-lg py-1.5 text-sm font-bold ${factor === n ? "bg-nuit text-white" : ""}`}>
-                {n}×
-              </button>
-            ))}
-          </div>
+          <label className="label print:hidden">Nombre de portions
+            <select className="field" value={factor} onChange={(e) => setPortions({ ...portions, [dish.id]: Number(e.target.value) })}>
+              {options.map((n) => <option key={n} value={n}>{n}</option>)}
+            </select>
+          </label>
           {ingredients.length === 0 && <p className="mt-3 text-nuit/60">Non renseignés.</p>}
           <ul className="mt-2 divide-y divide-nuit/10">
             {ingredients.map((ing, i) => {
