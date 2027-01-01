@@ -41,7 +41,7 @@ export function AdminNav({ name, onygoId, manager, recipes }: Props) {
 
   return (
     <>
-    <header className="bg-nuit text-white" onKeyDown={(e) => e.key === "Escape" && setOpen(false)}>
+    <header className="bg-nuit text-white print:hidden" onKeyDown={(e) => e.key === "Escape" && setOpen(false)}>
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-3">
         <span className="flex items-center gap-2 font-titre text-lg font-bold">
           <Image src="/logo-symbole.png" alt="" width={36} height={36} unoptimized />
@@ -74,7 +74,7 @@ export function AdminNav({ name, onygoId, manager, recipes }: Props) {
       </nav>
     </header>
     <nav data-admin-nav aria-label="Accès rapide"
-      className="fixed inset-x-0 bottom-0 z-20 flex border-t border-nuit/10 bg-white pb-[env(safe-area-inset-bottom)] pc:hidden">
+      className="fixed inset-x-0 bottom-0 z-20 flex print:hidden border-t border-nuit/10 bg-white pb-[env(safe-area-inset-bottom)] pc:hidden">
       {tabs.map(([href, label, icon]) => (
         <Link key={href} href={href} onClick={() => setOpen(false)} aria-current={isActive(href) ? "page" : undefined}
           className={`flex flex-1 flex-col items-center gap-0.5 py-2 text-xs font-semibold ${isActive(href) ? "text-vert" : "text-nuit/60"}`}>

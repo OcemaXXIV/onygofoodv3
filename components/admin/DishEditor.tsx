@@ -14,9 +14,9 @@ export function DishEditor({ id, initial, categories }: { id: string | null; ini
   const { pending, error, run } = useAction();
   const set = <K extends keyof DishForm>(key: K, value: DishForm[K]) => setForm((f) => ({ ...f, [key]: value }));
 
-  const input = (key: "name" | "code" | "price_fcfa" | "short_description" | "allergens" | "extra_info" | "sides_included", label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
+  const input = (key: "name" | "code" | "price_fcfa" | "short_description" | "allergens" | "extra_info" | "sides_included" | "prep_time_minutes", label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
     <label className="label">{label}
-      <input {...props} className="field" value={form[key]} onChange={(e) => set(key, e.target.value)} />
+      <input {...props} className="field" value={form[key] ?? ""} onChange={(e) => set(key, e.target.value)} />
     </label>
   );
 
@@ -35,6 +35,7 @@ export function DishEditor({ id, initial, categories }: { id: string | null; ini
         </label>
         {input("price_fcfa", "Prix (FCFA)", { type: "number", min: 0, step: 1, required: true })}
       </div>
+      {input("prep_time_minutes", "Temps de préparation (minutes)", { type: "number", min: 0, step: 1 })}
       {input("short_description", "Description courte")}
       <label className="label">Description détaillée
         <textarea className="field" rows={3} value={form.long_description} onChange={(e) => set("long_description", e.target.value)} />

@@ -8,6 +8,7 @@ export type DishForm = {
   allergens: string;
   extra_info: string;
   sides_included: string;
+  prep_time_minutes?: string;
   extras: { id?: string; name: string; price: string }[];
   photo_url: string | null;
   is_available: boolean;
@@ -27,6 +28,9 @@ export function parseDish(form: DishForm) {
   const extras = form.extras.filter((e) => text(e.name));
   if (extras.some((e) => !/^\d+$/.test(text(e.price)))) return { error: "Prix de supplément invalide (nombre entier, 0 si offert)." };
 
+  const prep = text(form.prep_time_minutes);
+  if (prep && !/^\d{1,4}$/.test(prep)) return { error: "Temps de préparation invalide (nombre de minutes)." };
+
   return {
     extras: extras.map((e, index) => ({ id: e.id, name: text(e.name).slice(0, 60), price_fcfa: Number(text(e.price)), sort_order: index + 1 })),
     dish: {
@@ -39,6 +43,8 @@ export function parseDish(form: DishForm) {
       allergens: text(form.allergens) || null,
       extra_info: text(form.extra_info) || null,
       sides_included: text(form.sides_included) || null,
+      // Absent des imports Excel : la valeur en base n'est alors pas touchée.
+      ...(form.prep_time_minutes === undefined ? {} : { prep_time_minutes: prep ? Number(prep) : null }),
       photo_url: form.photo_url || null,
       is_available: Boolean(form.is_available),
       is_featured: Boolean(form.is_featured),

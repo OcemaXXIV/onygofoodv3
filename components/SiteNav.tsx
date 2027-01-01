@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCart } from "@/lib/cart";
+import { useTeamMember } from "@/lib/use-team-member";
 
 const LINKS = [
   ["/", "Accueil", "M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"],
@@ -17,6 +18,7 @@ const LINKS = [
 export function SiteNav() {
   const path = usePathname();
   const { count } = useCart();
+  const member = useTeamMember(path);
   if (path.startsWith("/admin")) return null;
 
   return (
@@ -26,7 +28,7 @@ export function SiteNav() {
         <Image src="/logo-symbole.png" alt="" width={44} height={44} unoptimized />
         <span>onygo<span className="text-vert">food</span></span>
       </p>
-      <ul className="grid h-18 grid-cols-5 pc:flex pc:h-auto pc:flex-col pc:gap-1">
+      <ul className={`grid h-18 ${member ? "grid-cols-6" : "grid-cols-5"} pc:flex pc:h-auto pc:flex-col pc:gap-1`}>
         {LINKS.map(([href, label, icon]) => {
           const active = href === "/" ? path === "/" : path.startsWith(href) || (href === "/menu" && path.startsWith("/plats"));
           return (
@@ -44,6 +46,16 @@ export function SiteNav() {
             </li>
           );
         })}
+        {member && (
+          <li className="pc:mt-4">
+            <Link href="/admin" aria-label="Voir le site admin"
+              className="flex h-full flex-col items-center justify-center gap-1 text-xs font-semibold text-vert pc:flex-row pc:gap-3 pc:rounded-xl pc:bg-vert pc:px-3 pc:py-3 pc:text-base pc:text-white">
+              <svg aria-hidden viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4" /></svg>
+              <span className="pc:hidden">Admin</span>
+              <span className="hidden pc:inline">Voir le site admin</span>
+            </Link>
+          </li>
+        )}
       </ul>
     </nav>
   );

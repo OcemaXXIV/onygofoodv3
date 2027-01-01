@@ -59,9 +59,17 @@ export async function saveDish(id: string | null, form: DishForm): Promise<Resul
   if ("error" in parsed) return { error: parsed.error };
   const { dish, ingredients, steps, extras } = parsed;
 
-  const saved = id
-    ? await db.from("food_dishes").update({ ...dish, updated_at: new Date().toISOString() }).eq("id", id).select("id").single()
-    : await db.from("food_dishes").insert(dish).select("id").single();
+  const write = (row: Partial<typeof dish>) =>
+    id
+      ? db.from("food_dishes").update({ ...row, updated_at: new Date().toISOString() }).eq("id", id).select("id").single()
+      : db.from("food_dishes").insert(row).select("id").single();
+  let saved = await write(dish);
+  // Colonne pas encore créée (script mise-a-jour-8.sql) : le reste du plat s'enregistre quand même.
+  if (saved.error?.message.includes("prep_time_minutes")) {
+    if (dish.prep_time_minutes != null) return { error: "Exécutez d'abord le script mise-a-jour-8.sql dans Supabase, ou videz le temps de préparation." };
+    const { prep_time_minutes: _unused, ...rest } = dish;
+    saved = await write(rest);
+  }
   if (saved.error) return done(saved.error, saved.error.code === "23505" ? "Ce code est déjà utilisé par un autre plat." : "Enregistrement impossible.");
   const dishId = saved.data.id as string;
 
