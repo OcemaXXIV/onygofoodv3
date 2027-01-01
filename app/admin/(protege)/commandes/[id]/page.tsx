@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { AdminOrder } from "@/components/admin/Orders";
 import { OrderStatusControls } from "@/components/admin/OrderStatusControls";
-import { RecipeContent, type RecipeData } from "@/components/admin/RecipeContent";
+import { RecipeSheet, type RecipeData } from "@/components/admin/RecipeSheet";
 import { requireMember } from "@/lib/admin/auth";
 import { canManage, canSeeRecipes } from "@/lib/admin/roles";
 import { PAYMENT_OPTIONS } from "@/lib/feature-flags";
@@ -11,7 +11,7 @@ import { orderMessage, whatsappPhone } from "@/lib/order-message";
 import { isUuid } from "@/lib/order-input";
 import { createAdminClient } from "@/lib/supabase/admin";
 
-type Dish = RecipeData & { id: string; code: string | null };
+type Dish = RecipeData & { code: string | null };
 
 const card = "rounded-2xl bg-white p-4 shadow-sm";
 
@@ -86,7 +86,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
                   {recipes && dish ? (
                     <details>
                       <summary className="cursor-pointer">{title}</summary>
-                      <RecipeContent dish={dish} />
+                      <div className="mt-3"><RecipeSheet dish={dish} servings={item.quantity} /></div>
                     </details>
                   ) : (
                     <p>

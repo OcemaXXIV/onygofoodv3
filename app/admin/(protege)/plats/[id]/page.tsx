@@ -7,7 +7,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 
 const EMPTY: DishForm = {
   name: "", code: "", category_id: "", price_fcfa: "", short_description: "", long_description: "", allergens: "",
-  extra_info: "", sides_included: "", extras: [], photo_url: null, is_available: true, is_featured: false, ingredients: [], steps: [],
+  extra_info: "", sides_included: "", prep_time_minutes: "", extras: [], photo_url: null, is_available: true, is_featured: false, ingredients: [], steps: [],
 };
 
 export default async function DishPage({ params }: { params: Promise<{ id: string }> }) {
@@ -37,6 +37,7 @@ export default async function DishPage({ params }: { params: Promise<{ id: strin
       allergens: data.allergens ?? "",
       extra_info: data.extra_info ?? "",
       sides_included: data.sides_included ?? "",
+      prep_time_minutes: data.prep_time_minutes?.toString() ?? "",
       extras: [...(data.food_dish_extras ?? [])]
         .sort((a, b) => a.sort_order - b.sort_order)
         .map((e: { id: string; name: string; price_fcfa: number }) => ({ id: e.id, name: e.name, price: String(e.price_fcfa) })),
