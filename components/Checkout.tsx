@@ -18,7 +18,7 @@ const HINTS: Record<PaymentMethod, string> = {
   MOBILE_MONEY: "MTN / Airtel",
   CARD: "Visa ou Mastercard",
   WHATSAPP_BUSINESS: "Confirmer sur WhatsApp",
-  EXPENSEO: "",
+  EXPENSEO: "Mode test : aucun argent débité",
 };
 const card = "mt-3 rounded-2xl border border-nuit/10 bg-white p-4";
 

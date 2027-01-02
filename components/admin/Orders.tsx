@@ -13,6 +13,7 @@ export type AdminOrder = {
   id: string;
   created_at: string;
   payment_status: string | null;
+  status_times?: Record<string, string> | null;
   tracking_secret?: string;
   order_number: string;
   customer_name: string;

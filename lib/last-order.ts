@@ -11,6 +11,7 @@ export type LastOrder = {
   name: string;
   address: string;
   payment: PaymentMethod;
+  expenseo_url?: string | null;
 };
 
 const KEY = "onygofood.lastOrder";
