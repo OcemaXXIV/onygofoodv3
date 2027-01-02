@@ -25,7 +25,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
   const db = createAdminClient();
   const { data, error } = await db
     .from("food_orders")
-    .select(`id, ${secret}order_number:reference_code, created_at, payment_status, customer_name, customer_phone, customer_email, delivery_address, delivery_date:scheduled_for_date, payment_method, status, total_fcfa, food_cities(name), food_order_items(id, dish_id, dish_name:dish_name_snapshot, quantity, unit_price_fcfa)` as string)
+    .select(`id, ${secret}order_number:reference_code, created_at, payment_status, customer_name, customer_phone, customer_email, delivery_address, delivery_date:scheduled_for_date, payment_method, status, status_times, total_fcfa, food_cities(name), food_order_items(id, dish_id, dish_name:dish_name_snapshot, quantity, unit_price_fcfa)` as string)
     .eq("id", id)
     .maybeSingle();
   if (error) return <p>Impossible de charger la commande.</p>;
@@ -60,6 +60,9 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
           <p>Lieu : {order.delivery_address ?? "non précisé"} ({order.food_cities?.name})</p>
           {order.customer_email && <p>E-mail : {order.customer_email}</p>}
           <p className="mt-2"><strong>{fcfa(order.total_fcfa)}</strong> · {PAYMENT_OPTIONS.find((p) => p.value === order.payment_method)?.label}{order.payment_status === "PAID" && " (Payé)"}</p>
+          {order.status_times?.EXPENSEO_TEST && (
+            <p className="mt-2 rounded-xl bg-amber-50 p-3 text-sm font-semibold text-amber-900">Expenséo (test) : opération notée chez le client. Aucun argent encaissé.</p>
+          )}
           {order.tracking_secret && <p className="mt-2">Code secret du client : <strong className="font-titre text-lg tracking-widest">{order.tracking_secret}</strong></p>}
           <OrderStatusControls id={order.id} number={order.order_number} status={order.status} />
           <div className="mt-3 flex flex-wrap gap-2">

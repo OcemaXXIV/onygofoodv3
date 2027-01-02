@@ -1,5 +1,6 @@
 import { after, NextResponse } from "next/server";
 import { sendOrderEmail } from "@/lib/email";
+import { expenseoConfig, expenseoPaymentUrl } from "@/lib/expenseo";
 import { PAYMENT_OPTIONS } from "@/lib/feature-flags";
 import { parseOrderInput } from "@/lib/order-input";
 import { validateDeliveryDate } from "@/lib/preorder";
@@ -26,6 +27,8 @@ export async function POST(request: Request) {
   if (!PAYMENT_OPTIONS.some((o) => o.value === order.payment && o.enabled)) {
     return fail("Ce moyen de paiement n'est pas encore disponible.");
   }
+
+  if (order.payment === "EXPENSEO" && !expenseoConfig()) return fail("Expenséo n'est pas encore disponible.");
 
   const db = createAdminClient();
   const [city, dishes] = await Promise.all([
@@ -115,6 +118,7 @@ export async function POST(request: Request) {
       order_number: created.reference_code,
       code,
       total_fcfa: total,
+      ...(order.payment === "EXPENSEO" ? { expenseo_url: expenseoPaymentUrl({ id: created.id, reference: created.reference_code, amount: total }) } : {}),
       delivery_date: order.deliveryDate,
       items: lines.map((l) => ({ name: l.dish_name_snapshot, quantity: l.quantity, unit_price_fcfa: l.unit_price_fcfa })),
     },
